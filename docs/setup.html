@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>连接 Chrome · AI Desk</title><link rel="icon" href="extension/icon32.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172a40;background:#f5f7fa;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:838px;margin:auto;padding:34px 25px 65px}header,.row,.brand,.intro{display:flex;align-items:center;gap:10px}header{justify-content:space-between;margin-bottom:40px}
+.brand{font-weight:720;font-size:22px;letter-spacing:-.6px}.brand img{width:40px}.pill{background:#dff4ee;color:#05644f;font-size:13px;padding:4px 12px;border-radius:18px}
+h1{font-size:32px;line-height:1.3;letter-spacing:-.7px;margin:0}p{color:#536779;margin:7px 0 12px}h2{font-size:19px;margin:0}
+section{margin-top:20px;padding:22px 26px 23px;background:white;border-radius:18px;border:1px solid #dfe5ec;box-shadow:0 7px 28px #1e324203}
+.intro{margin-bottom:10px}.num{display:grid;place-items:center;border-radius:10px;background:#edf3ff;color:#2156c4;font-size:15px;width:31px;height:31px;font-weight:700}
+.row{background:#f4f7fb;padding:10px 12px;border-radius:10px;justify-content:space-between;margin:9px 0}
+pre,code{font:13px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word;margin:0}
+button{color:#2352c8;border:1px solid #d6e2f6;border-radius:9px;background:white;padding:8px 14px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;flex:none}
+button:hover{color:white;background:#245bd4}strong{color:#1a3352}details{margin-top:10px}summary{font-weight:600;cursor:pointer;color:#2352c8}small{display:block;color:#627487;margin-top:12px}aside{background:#edf6f4;color:#15594c;padding:12px 16px;margin:14px 0;border-radius:10px}
+#live{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#14283d;border-radius:9px;color:white}
+@media(max-width:580px){main{padding:18px 14px}section{padding:18px 14px}h1{font-size:26px}header{margin-bottom:22px}.pill{font-size:12px}.row{flex-wrap:wrap}.brand{font-size:18px}}
+</style></head>
+<body><main>
+<header><div class="brand"><img src="extension/icon48.png" alt="">AI Desk</div><span class="pill">✓ 本机助手已安装 · {{.Version}}</span></header>
+<h1>把正在填的网页交给 AI</h1>
+<p>首次连接按下面的步骤设置。以后在原标签页点一次图标即可，保留登录和草稿。</p>
+<section><div class="intro"><span class="num">1</span><h2>在 Chrome 加载扩展</h2></div>
+<p>新开一个标签页，把下面的地址粘贴到地址栏。</p>
+<div class="row"><code>chrome://extensions/</code><button>复制地址</button></div>
+<p>打开右上角的<strong>开发者模式</strong>，点<strong>加载已解压的扩展程序</strong>。{{if .Windows}}在文件夹选择框上方粘贴完整路径。{{else}}在选择框中按 <strong>⌘ ⇧ G</strong>，粘贴完整路径后按回车。{{end}}选中该文件夹。</p>
+<div class="row"><code>{{.Folder}}</code><button>复制路径</button></div>
+<small>在 Chrome 工具栏的拼图菜单里固定 AI Desk。后续升级可在扩展管理页点「重新加载」。如果此前加载的是带版本号的旧目录，请先结束交接，再换用上方固定目录。</small>
+</section>
+<section><div class="intro"><span class="num">2</span><h2>连上你的 AI 客户端</h2></div>
+{{if not .Windows}}<aside>已经通过 Mac 版 AI Desk 接入 Codex 或 Claude Code？更新原应用，重启客户端即可，无需重复添加。</aside>{{end}}
+<p>选一种方式，配置后重启客户端。Codex 和 Claude Code 用户请在{{if .Windows}} PowerShell {{else}}终端{{end}}运行对应命令。</p>
+<details open><summary>Codex</summary><div class="row"><code>codex mcp add ai-desk-chrome -- {{.Command}} mcp</code><button>复制命令</button></div></details>
+<details><summary>Claude Code</summary><div class="row"><code>claude mcp add --scope user --transport stdio ai-desk-chrome -- {{.Command}} mcp</code><button>复制命令</button></div></details>
+<details><summary>Cursor / Windsurf / Antigravity / 其他 MCP 客户端</summary>
+<p>打开客户端的 MCP 配置。新配置可直接粘贴下面的 JSON。已有 <code>mcpServers</code> 时，只将 <code>ai-desk-chrome</code> 这一项合并进去，保留其他服务。</p>
+<div class="row"><pre>{{.JSON}}</pre><button>复制配置</button></div>
+<small>如果客户端分栏填写，请选择本地 stdio 服务。命令使用配置中的可执行文件路径，参数只填 <code>mcp</code>。</small></details>
+</section>
+<section><div class="intro"><span class="num">3</span><h2>在原标签页点一下图标</h2></div>
+<p>在普通网页点 AI Desk 或按 {{if .Windows}}Alt + Shift + Y{{else}}⌥ ⇧ Y{{end}}。右键图标可直接选模式。<strong>只读检查</strong>（读）查漏填和格式，<strong>智能填表</strong>（补）保留已有内容，<strong>全权托管</strong>（AI）还允许点击、改写和导航。</p>
+<p>第一次试用建议选「智能填表」，再把这句话发给 AI。</p>
+<div class="row"><code>请检查我交出的 Chrome 表单，用我提供的资料补齐空项。保留已有内容，列出还需要我确认的地方，不要提交。</code><button>复制指令</button></div>
+<p>可以切到别处工作。AI 虚拟指针在网页内显示操作，不移动你的鼠标。若流程会跳到同一站点的其他子域，右键图标选「授权本站跨子域持续接管」，确认权限后即可继续。</p>
+<p>在原页打字或点击会暂停 AI，滚动浏览不受影响。看到「停」时，点图标恢复。{{if .Windows}}控制面板可批量暂停、恢复或结束交接。{{else}}若 Mac 已全局暂停，先在 AI Desk 点「解除全部暂停」。{{end}}右键图标打开「标签页管理与设置」可检查或撤回填写。</p>
+<small>分享前确认网页内容适合交给该 AI 客户端。自动保存和已经提交的操作可能无法撤回。</small></section>
+<details><summary>排查问题与移除</summary>
+<p>图标显示感叹号时，先确认使用的是普通 Chrome 网页，已加载本页的扩展目录，并且使用同一系统用户。若在受管理的设备上无法启用扩展，请联系管理员。</p>
+<p>停止所有交接，先在 Chrome 中移除扩展，再运行下方命令取消本机注册。手动添加客户端的用户，可在客户端设置里移除 ai-desk-chrome。安装目录可以随后手动删除。</p>
+<div class="row"><code>{{if .Windows}}&amp; {{end}}{{.Command}} unregister</code><button>复制命令</button></div>
+</details>
+<div id="live" role="status" hidden></div>
+</main><script>
+const live=document.getElementById('live');let handle;
+for(const button of document.querySelectorAll('.row button'))button.addEventListener('click',async()=>{
+ const source=button.previousElementSibling;
+ try{await navigator.clipboard.writeText(source.textContent);live.textContent='已复制';}
+ catch{const r=document.createRange();r.selectNodeContents(source);const s=window.getSelection();s.removeAllRanges();s.addRange(r);live.textContent='已选中，请使用系统复制快捷键';}
+ clearTimeout(handle);live.hidden=false;handle=setTimeout(()=>live.hidden=true,2300);
+});
+</script></body></html>

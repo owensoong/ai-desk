@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Desk · 标签页管理</title>
+    <link rel="icon" href="icon32.png" />
+    <link rel="stylesheet" href="desk.css" />
+    <script defer src="dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand"><img src="icon48.png" alt="" />AI Desk<span id="version"></span></div>
+        <button id="check"><i class="led" id="led"></i><span id="health">检测本机连接</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="headline">
+        <div>
+          <div class="tag">CHROME / WORKSPACE</div>
+          <h1>标签页管理</h1>
+          <p>AI 在交出的页面里工作。你可以切到其他标签页或应用继续做事。</p>
+        </div>
+        <div class="all-actions">
+          <button id="pauseAll" hidden>全部暂停</button
+          ><button class="end" id="stopAll" hidden>全部结束</button>
+        </div>
+      </section>
+      <div class="notice" id="issue" hidden role="alert"></div>
+      <section class="layout">
+        <div>
+          <h2>我的标签页 <span id="count">0</span></h2>
+          <div id="list"></div>
+          <article class="empty" id="empty">
+            <div class="drawing" aria-hidden="true">
+              <div class="mini">
+                <div class="browserbar"><b></b><b></b><b></b><img src="icon48.png" alt="" /></div>
+                <div class="mock"><span></span><span></span><span></span></div>
+              </div>
+              <div class="handoff">✓ &nbsp; 保留草稿</div>
+            </div>
+            <h3>从你正在填的网页开始</h3>
+            <p>
+              回到原标签页，点一下工具栏的 AI Desk 图标。<br />也可按
+              <kbd id="keys">Alt + Shift + Y</kbd> 交给 AI。
+            </p>
+            <button class="primary" id="copy">复制示例指令</button>
+          </article>
+        </div>
+        <aside>
+          <h2>交接偏好</h2>
+          <article class="settings">
+            <fieldset>
+              <legend>新交接的页面默认用</legend>
+              <label
+                ><input type="radio" name="mode" value="view" /><span
+                  ><strong>只读检查</strong><small>可读页面、查缺项（含敏感必填提示），不能改动或点击。</small></span
+                ></label
+              >
+              <label
+                ><input type="radio" name="mode" value="fill" /><span
+                  ><strong>智能填表（默认）</strong><small>补填空项、支持富文本与自定义下拉框/勾选框，保护已有内容、禁止提交与改写。</small></span
+                ></label
+              >
+              <label
+                ><input type="radio" name="mode" value="interact" /><span
+                  ><strong>全权托管</strong
+                  ><small>允许改写已有值、点击按钮、键盘按键、同站导航与后台新开已登录标签页。请只交给信任的 AI。</small></span
+                ></label
+              >
+            </fieldset>
+            <p class="note">设置仅对之后新交出的页面生效。右键扩展图标可为当前页单独切换。</p>
+          </article>
+          <article class="guide">
+            <h3>随时把页面拿回来</h3>
+            <p>看到「补」就已交接，直接发指令。在原页点击或打字会暂停 AI，滚动浏览不影响交接。点浮条上的“继续”即可恢复。</p>
+            <p>每个页面和内嵌框架各保留最近 5 批填写。换页或结束后记录失效。撤回无法取消网站自动保存或提交。</p>
+            <p>默认仅在当前来源内继续。授权“跨子域不断连”后，AI 可在同一协议的本站子域间继续工作，并接管后台新开的本站标签页。</p>
+          </article>
+        </aside>
+      </section>
+      <footer>本机连接 · 已分享网页的内容会传给你选择的 AI 客户端。请留意该客户端的数据使用方式。</footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <template id="card"
+      ><article class="card">
+        <div class="top">
+          <h3 dir="auto"></h3>
+          <span class="state"></span>
+        </div>
+        <div class="sub">
+          <span class="code"></span>
+          <select aria-label="当前页允许的操作" data-mode>
+            <option value="view">只读检查</option>
+            <option value="fill">智能填表</option>
+            <option value="interact">全权托管</option>
+          </select>
+          <button data-op="grantSite">跨子域不断连</button>
+          <span class="granted" hidden>已授权同站跨子域</span>
+          <button class="copy-tab">复制指令</button>
+        </div>
+        <div class="buttons">
+          <button class="primary" data-op="pause">暂停</button>
+          <button data-op="review">检查表单</button>
+          <button data-op="undo">撤回填写</button>
+          <button class="end" data-op="stop">结束</button>
+        </div>
+        <div class="report" role="status" hidden></div>
+        <ol></ol></article
+    ></template>
+  </body>
+</html>

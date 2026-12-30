@@ -1,0 +1,26 @@
+name: Feature request
+description: Describe a workflow or improvement
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional examples. Omit private URLs, personal data, credentials and local paths.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What task is difficult today?
+      description: Include the platform, handoff mode and current workaround.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired behavior
+      description: Describe one example and how you would check that it works.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Permissions and human control
+      description: What should stay private, require confirmation or stop on takeover?

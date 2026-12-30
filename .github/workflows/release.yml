@@ -1,0 +1,53 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Match tag to extension version
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("extension/manifest.json"))["version"])')
+          test "$GITHUB_REF_NAME" = "v$version"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go mod verify
+      - run: Mac/Scripts/universal.sh "$RUNNER_TEMP/candidate"
+      - run: scripts/windows-build.sh "$RUNNER_TEMP/candidate"
+      - run: python3 -B scripts/pack.py "$RUNNER_TEMP/candidate" dist/release
+      - run: cd dist/release && shasum -a 256 -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          if-no-files-found: error
+          path: |
+            dist/release/*.zip
+            dist/release/SHA256SUMS.txt
+
+  publish:
+    # v0.4.0 is published manually as a prerelease with locally tested packages.
+    if: github.ref_name != 'v0.4.0'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+      - run: sha256sum --check SHA256SUMS.txt
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes ./*.zip SHA256SUMS.txt

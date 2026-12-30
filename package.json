@@ -1,0 +1,14 @@
+{
+  "name": "ai-desk-local-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "go test ./... && node tests/build.mjs && node tests/chrome.mjs",
+    "e2e": "node tests/chrome.mjs",
+    "check": "prettier --check \"extension/*.js\" \"tests/*.mjs\""
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

@@ -1,0 +1,60 @@
+name: CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sonoma:
+        description: Also test on a dedicated self-hosted macos-14 runner
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go mod verify
+      - run: go vet ./...
+      - run: go test -race ./...
+      - name: Cross-compile Windows x64 and ARM64 with resources
+        run: scripts/windows-build.sh "$RUNNER_TEMP/windows"
+      - run: python3 -B -m unittest discover -s tests -p 'test_pack.py'
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium --no-shell
+      - run: npm test
+
+  macos:
+    # GitHub retired hosted macos-14. Only trusted manual runs can opt into Sonoma.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.sonoma && '["macos-15","macos-14"]' || '["macos-15"]') }}
+    runs-on: ${{ matrix.os == 'macos-14' && fromJSON('["self-hosted","macos-14"]') || matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: Mac/Scripts/build.sh "$RUNNER_TEMP/native"
+      - run: python3 -B Mac/Tests/test_mac.py "$RUNNER_TEMP/native/AI Desk.app/Contents/MacOS/AIDesk" --rounds 1

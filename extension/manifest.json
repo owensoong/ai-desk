@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "version": "0.4.0",
+  "name": "AI Desk · 原页接力",
+  "description": "把已登录的网页交给本机 AI，在后台检查、填表与导航，不切换标签页，不打断你的工作。随时暂停或撤回填写。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApXLxyu7BhK1nxWRNolvQnpxwBRaAKg2fzISnIMpPwOvgMdV9MlvfEILIWRgkK/i/jm04x2vLVimAJUlM6J+mj2LwVIbOJFdI62zcs4Wcqe5EOvTYkIHw5/ER8EUElLQwt1R/Z1kHj+MZGbUD5NAifcwLw1S73M5v3dVNresWI/Ul5QsCDJiWamnAfznzBNFoM+fR1un930UA1Cqt0EbFaA0zMwUG3a5ODzv58sEFJfoxo4o32ELjoCkdw5iZHvk6dIMQLHlVJxzd6phJVAjh/S2at0tAcIKAi4llWQGKqOCwodaDOxzbs/2BpXHFFN6991fb5Tdea6mucJgKQXqhuQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging",
+    "contextMenus",
+    "storage"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "交给 AI Desk · 右键选择模式"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "options_page": "dashboard.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y",
+        "mac": "Alt+Shift+Y"
+      }
+    }
+  }
+}

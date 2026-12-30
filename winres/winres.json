@@ -1,0 +1,20 @@
+{
+  "RT_GROUP_ICON": {"APP": {"0000":["../extension/icon128.png","../extension/icon48.png","../extension/icon32.png","../extension/icon16.png"]}},
+  "RT_MANIFEST": {"#1":{"0409":{
+    "identity":{"name":"AI.Desk.Chrome","version":"0.4.0.0"},
+    "description":"AI Desk for Windows",
+    "minimum-os":"win10",
+    "execution-level":"as invoker",
+    "dpi-awareness":"system",
+    "use-common-controls-v6":true,
+    "long-path-aware":true
+  }}},
+  "RT_VERSION":{"#1":{"0000":{
+    "fixed":{"file_version":"0.4.0.0","product_version":"0.4.0.0"},
+    "info":{"0409":{
+      "CompanyName":"AI Desk contributors","FileDescription":"AI Desk for Windows",
+      "FileVersion":"0.4.0","InternalName":"ai-desk","OriginalFilename":"AI Desk.exe",
+      "ProductName":"AI Desk","ProductVersion":"0.4.0","LegalCopyright":"2026 AI Desk contributors"
+    }}
+  }}}
+}
